@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto py-20 px-6">
+    <div class="bg-white p-10 rounded-[2.5rem] shadow-2xl border border-gray-100">
+        <div class="flex items-center gap-3 mb-8">
+            <div class="w-12 h-12 bg-indigo-600 rounded-xl flex items-center justify-center">
+                <svg class="text-white w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+            </div>
+            <div>
+                <h2 class="text-2xl font-black text-gray-900">Checkout</h2>
+                <p class="text-sm text-gray-500">Secure payment via PayPal</p>
+            </div>
+        </div>
+
+        <div class="p-6 bg-gray-50 rounded-2xl mb-8 border border-gray-100">
+            <div class="flex justify-between items-center mb-2">
+                <span class="text-sm font-bold text-gray-500 uppercase tracking-wider">{{ plan }} Plan</span>
+                <span class="text-xl font-black text-gray-900">${{ price }}</span>
+            </div>
+            <p class="text-xs text-gray-400">Billed monthly. Cancel anytime.</p>
+        </div>
+
+        <div id="paypal-button-container"></div>
+
+        <a href="{% url 'home' %}" class="block w-full mt-4 text-center text-sm font-bold text-gray-400 hover:text-gray-600 transition-colors">
+            Cancel and go back
+        </a>
+    </div>
+</div>
+
+<script src="https://www.paypal.com/sdk/js?client-id={{ paypal_client_id }}&currency=USD"></script>
+<script>
+    paypal.Buttons({
+        createOrder: function(data, actions) {
+            return actions.order.create({
+                purchase_units: [{
+                    description: '{{ plan }} Subscription',
+                    amount: {
+                        value: '{{ price }}'
+                    }
+                }]
+            });
+        },
+        onApprove: function(data, actions) {
+            return actions.order.capture().then(function(details) {
+                fetch("{% url 'payment_success' %}", {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': '{{ csrf_token }}'
+                    },
+                    body: JSON.stringify({ plan: '{{ plan }}' })
+                }).then(res => {
+                    if (res.ok) window.location.href = "{% url 'dashboard' %}";
+                });
+            });
+        }
+    }).render('#paypal-button-container');
+</script>
+{% endblock %}

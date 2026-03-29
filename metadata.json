@@ -1,0 +1,5 @@
+{
+  "name": "Subscripto - PayPal Subscriptions",
+  "description": "A lightweight subscription-based website with PayPal integration and session-based state management.",
+  "requestFramePermissions": []
+}

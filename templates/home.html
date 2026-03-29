@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Pricing{% endblock %}
+
+{% block content %}
+<section class="max-w-7xl mx-auto px-6 py-20">
+    <div class="text-center mb-20">
+        <h1 class="text-6xl md:text-8xl font-black tracking-tighter text-gray-900 mb-6">
+            Simple <span class="text-indigo-600">Pricing.</span>
+        </h1>
+        <p class="text-xl text-gray-500 max-w-2xl mx-auto leading-relaxed">
+            Choose the perfect plan for your needs. No hidden fees, cancel anytime.
+        </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+        <!-- Free Plan -->
+        <div class="p-8 rounded-3xl border border-gray-200 bg-white flex flex-col h-full">
+            <h3 class="text-lg font-bold text-gray-900 mb-2">Free</h3>
+            <div class="flex items-baseline gap-1 mb-8">
+                <span class="text-4xl font-black text-gray-900">$0</span>
+                <span class="text-gray-500 text-sm">/month</span>
+            </div>
+            <ul class="space-y-4 mb-8 flex-grow">
+                <li class="flex items-center gap-3 text-sm text-gray-600">✓ Basic access</li>
+                <li class="flex items-center gap-3 text-sm text-gray-600">✓ Community support</li>
+            </ul>
+            <button disabled class="w-full py-3 px-6 rounded-2xl font-bold text-sm bg-gray-100 text-gray-400">
+                {% if current_plan == 'Free' %}Current Plan{% else %}Included{% endif %}
+            </button>
+        </div>
+
+        <!-- Basic Plan -->
+        <div class="relative p-8 rounded-3xl border border-indigo-600 ring-1 ring-indigo-600 bg-white flex flex-col h-full">
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-indigo-600 text-white text-xs font-bold rounded-full uppercase tracking-widest">Most Popular</div>
+            <h3 class="text-lg font-bold text-gray-900 mb-2">Basic</h3>
+            <div class="flex items-baseline gap-1 mb-8">
+                <span class="text-4xl font-black text-gray-900">$19</span>
+                <span class="text-gray-500 text-sm">/month</span>
+            </div>
+            <ul class="space-y-4 mb-8 flex-grow">
+                <li class="flex items-center gap-3 text-sm text-gray-600">✓ Full access</li>
+                <li class="flex items-center gap-3 text-sm text-gray-600">✓ Email support</li>
+            </ul>
+            {% if current_plan == 'Basic' %}
+                <button disabled class="w-full py-3 px-6 rounded-2xl font-bold text-sm bg-gray-100 text-gray-400">Current Plan</button>
+            {% else %}
+                <a href="{% url 'checkout' 'Basic' %}" class="w-full py-3 px-6 rounded-2xl font-bold text-sm bg-indigo-600 text-white hover:bg-indigo-700 text-center">Upgrade Now</a>
+            {% endif %}
+        </div>
+
+        <!-- Premium Plan -->
+        <div class="p-8 rounded-3xl border border-gray-200 bg-white flex flex-col h-full">
+            <h3 class="text-lg font-bold text-gray-900 mb-2">Premium</h3>
+            <div class="flex items-baseline gap-1 mb-8">
+                <span class="text-4xl font-black text-gray-900">$49</span>
+                <span class="text-gray-500 text-sm">/month</span>
+            </div>
+            <ul class="space-y-4 mb-8 flex-grow">
+                <li class="flex items-center gap-3 text-sm text-gray-600">✓ Priority everything</li>
+                <li class="flex items-center gap-3 text-sm text-gray-600">✓ 24/7 Phone support</li>
+            </ul>
+            {% if current_plan == 'Premium' %}
+                <button disabled class="w-full py-3 px-6 rounded-2xl font-bold text-sm bg-gray-100 text-gray-400">Current Plan</button>
+            {% else %}
+                <a href="{% url 'checkout' 'Premium' %}" class="w-full py-3 px-6 rounded-2xl font-bold text-sm bg-gray-900 text-white hover:bg-black text-center">Upgrade Now</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}
